@@ -1,0 +1,4 @@
+/* Same as index.css, plus the class-based dark variant that sites like sleek-portfolio use.
+   class-dark.html loads this so every component is checked under both dark-mode setups. */
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));

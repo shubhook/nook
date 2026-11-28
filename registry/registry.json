@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nook",
+  "homepage": "https://github.com/shubhook/nook",
+  "items": [
+    {
+      "name": "quote-card",
+      "type": "registry:component",
+      "title": "Quote Card",
+      "description": "A bordered card with a short centred quote, a large quote mark, an optional attribution and an optional corner doodle.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/quote-card/quote-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Uses only Tailwind's default `neutral` palette, so no theme config is needed. The quote mark uses Georgia with a `serif` fallback, set as an arbitrary font family; it is not Tailwind's `font-serif`, which resolves to New York on macOS. The doodle is not sized for you, so give your SVG its own `width` and `height` (the original used 28×18) and draw it with `currentColor`. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "reading-progress",
+      "type": "registry:component",
+      "title": "Reading Progress",
+      "description": "A pill fixed to the bottom of the screen that shows how far the reader has scrolled through an article, over a blurred fade band.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/reading-progress/reading-progress.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind v4.1 or later, for the `mask-t-from-*` utility. Set the fade colour to your page background with `fadeClassName` (for example `from-stone-50 dark:from-stone-950`); the default is `from-white dark:from-neutral-950`, and any other page colour shows as a light or dark band. Bottom safe-area padding only applies when your viewport meta includes `viewport-fit=cover`. The bar stays hidden if nothing matches `selector`. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:component",
+      "title": "Status Pill",
+      "description": "A tinted chip with a coloured dot for showing a status such as live, in progress, or archived.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/status-pill/status-pill.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Uses only Tailwind's default palette (`green`, `yellow`, `orange`, `zinc`), so no theme config is needed. The `dark:` classes follow whatever your project's `dark` variant is: the Tailwind v4 default is `prefers-color-scheme`, and projects that toggle a `.dark` class need `@custom-variant dark (&:is(.dark *));` in their CSS. Text colour is inherited from the parent for the `success` and `warning` tones."
+    }
+  ]
+}

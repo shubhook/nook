@@ -1,0 +1,11 @@
+{
+  "name": "nook",
+  "private": true,
+  "workspaces": ["registry", "playground"],
+  "scripts": {
+    "registry:build": "bun run --cwd registry build",
+    "registry:serve": "bun run --cwd registry serve",
+    "playground:dev": "bun run --cwd playground dev"
+  },
+  "packageManager": "bun@1.3.13"
+}
