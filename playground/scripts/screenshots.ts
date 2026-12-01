@@ -198,6 +198,17 @@ async function main() {
         await page.evaluate(() => document.querySelector("#quote-original")!.remove());
       }
 
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const name of ["section-label", "off-the-grid-tiles", "heat-grid"]) {
+        const example = page.locator("#" + name);
+        await example.scrollIntoViewIfNeeded();
+        await example.evaluate(async (el) => {
+          await Promise.all(Array.from(el.querySelectorAll("img"), img => img.decode()));
+          await Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished));
+        });
+        captures[`${mode.name}/${name}`] = await example.screenshot({ path: file(mode, name) });
+      }
+
       for (const f of SCROLLS) {
         const tag = `reading-${f * 100}`;
         await scrollArticle(page, f);
@@ -237,7 +248,7 @@ async function main() {
       await close();
     }
 
-    for (const name of ["pills", "quote", ...SCROLLS.map((f) => `reading-${f * 100}`)]) {
+    for (const name of ["pills", "quote", "section-label", "off-the-grid-tiles", "heat-grid", ...SCROLLS.map((f) => `reading-${f * 100}`)]) {
       const d = await tools.diff(captures[`dark-class/${name}`], captures[`dark-system/${name}`]);
       const ok = !("sizeMismatch" in d) && d.max <= 2;
       report(`parity ${name}: dark-class vs dark-system ${JSON.stringify(d)}`, ok);

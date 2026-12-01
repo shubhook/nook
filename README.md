@@ -1,6 +1,6 @@
 # Nook
 
-A personal component library distributed the shadcn way. Components are copied into your project as source by the shadcn CLI. There is no npm package.
+Nook is a personal component library for coding agents. Start with the request below, open the matching component guide, and use its source in the target app. Components are copied into your project as source by the shadcn CLI. There is no npm package.
 
 ```bash
 npx shadcn@latest add https://shubhook.github.io/nook/r/status-pill.json
@@ -10,11 +10,16 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 
 ## Components
 
-| Name | What it is |
+| Component guide | Choose it when the request sounds like… |
 | --- | --- |
-| [`quote-card`](registry/items/quote-card/README.md) | A bordered card with a short quote, attribution and corner doodle |
-| [`reading-progress`](registry/items/reading-progress/README.md) | A bottom-of-screen pill showing scroll progress through an article |
-| [`status-pill`](registry/items/status-pill/README.md) | A tinted chip with a coloured dot |
+| [`section-label`](registry/items/section-label/README.md) | Give a section a heading, item count and an optional link. |
+| [`off-the-grid-tiles`](registry/items/off-the-grid-tiles/README.md) | Show what I am watching, reading and playing in a linked media bento. |
+| [`heat-grid`](registry/items/heat-grid/README.md) | Display weekly contribution activity as a calendar heatmap. |
+| [`quote-card`](registry/items/quote-card/README.md) | “Feature a pull quote” or “show a testimonial with attribution” |
+| [`reading-progress`](registry/items/reading-progress/README.md) | “Show how far I’ve read” or “add an article scroll indicator” |
+| [`status-pill`](registry/items/status-pill/README.md) | “Mark this project as live” or “show an archived status badge” |
+
+From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
 
 ## Layout
 
@@ -34,6 +39,8 @@ playground/          throwaway Vite app for install tests
 ## Adding a component
 
 1. Create `registry/items/<name>/` with `<name>.tsx`, `meta.json` (`title`, `description`, optional `type`, default `registry:component`) and a `README.md`.
+   Add a request to the catalog above. In the component guide, include an integration prompt an agent can follow, the visual and behavioral details to preserve, and checks it can perform in the target app. Use [Reading Progress](registry/items/reading-progress/README.md) as the worked example.
+
 2. Run `bun run registry:build`. The generator reads each file's imports: npm packages become `dependencies`, `@/lib/utils` becomes the `utils` registry dependency, and any `next/*` import fails the build. The README's `## Requirements` section becomes the item's `docs`, which the CLI prints after install.
 3. Install-test it into the playground:
 

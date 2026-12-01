@@ -10,6 +10,14 @@ npx shadcn@latest add https://shubhook.github.io/nook/r/status-pill.json
 <StatusPill tone="warning">Building</StatusPill>
 ```
 
+## Integration prompt
+
+> Find the state field and its user-facing labels in the target app. Render one pill using the actual label and map each supported state to an explicit tone. Keep the text meaningful when the dot color is unavailable.
+
+## Check the result
+
+Render each supported state in both themes. Verify the displayed label follows the state and stays legible against the tinted background, including where the parent sets the text color.
+
 ## Props
 
 | Prop        | Type                                   | Default     |

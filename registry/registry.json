@@ -4,6 +4,32 @@
   "homepage": "https://github.com/shubhook/nook",
   "items": [
     {
+      "name": "heat-grid",
+      "type": "registry:component",
+      "title": "Heat Grid",
+      "description": "Display weekly contribution activity as a calendar heatmap.",
+      "files": [
+        {
+          "path": "items/heat-grid/heat-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
+    },
+    {
+      "name": "off-the-grid-tiles",
+      "type": "registry:component",
+      "title": "Off the Grid Tiles",
+      "description": "Show what I am watching, reading and playing in a linked media bento.",
+      "files": [
+        {
+          "path": "items/off-the-grid-tiles/off-the-grid-tiles.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
+    },
+    {
       "name": "quote-card",
       "type": "registry:component",
       "title": "Quote Card",
@@ -34,6 +60,19 @@
         }
       ],
       "docs": "Tailwind v4.1 or later, for the `mask-t-from-*` utility. Set the fade colour to your page background with `fadeClassName` (for example `from-stone-50 dark:from-stone-950`); the default is `from-white dark:from-neutral-950`, and any other page colour shows as a light or dark band. Bottom safe-area padding only applies when your viewport meta includes `viewport-fit=cover`. The bar stays hidden if nothing matches `selector`. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "section-label",
+      "type": "registry:component",
+      "title": "Section Label",
+      "description": "Give a section a heading, item count and an optional link.",
+      "files": [
+        {
+          "path": "items/section-label/section-label.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
     },
     {
       "name": "status-pill",
