@@ -5,6 +5,23 @@ import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
 import { StatusPill } from "@/components/status-pill";
 
+import { HeatGrid, type ContributionDay } from "@/components/heat-grid";
+import { OffTheGridTiles } from "@/components/off-the-grid-tiles";
+import { SectionLabel } from "@/components/section-label";
+
+const tiles = [
+  { label: "Watching", title: "Interstellar", image: "/media/interstellar.jpg", href: "/media/interstellar.jpg" },
+  { label: "Reading", title: "Deep Work", image: "/media/deep-work.jpg", href: "/media/deep-work.jpg" },
+  { label: "Playing", title: "Minecraft", image: "/media/minecraft-cover.jpg", href: "/media/minecraft-cover.jpg" },
+];
+const levels = [0, 1, 2, 3, 4] as const;
+const weeks = Array.from({ length: 24 }, (_, week) =>
+  Array.from({ length: 7 }, (_, day): ContributionDay => {
+    const level = levels[(week * day + day) % levels.length];
+    return { date: new Date(Date.UTC(2026, 5, 7 + week * 7 + day)).toISOString().slice(0, 10), count: level * 2, level };
+  }),
+);
+
 const paragraphs = Array.from({ length: 40 }, (_, i) => i + 1);
 
 // The doodle sleek-portfolio hardcoded, passed in as a prop.
@@ -35,6 +52,11 @@ export function App() {
         <section id="quote" className="space-y-6">
           <QuoteCard quote={QUOTE} attribution="a note to myself" doodle={doodle} />
         </section>
+        <section>
+          <div id="section-label"><SectionLabel title="Off the grid" count={tiles.length} /></div>
+          <div id="off-the-grid-tiles"><OffTheGridTiles tiles={tiles} /></div>
+        </section>
+        <section id="heat-grid"><SectionLabel title="Activity" /><HeatGrid weeks={weeks} /></section>
         <article className="article space-y-4 pt-[50vh]">
           {paragraphs.map((n) => (
             <p key={n}>

@@ -10,6 +10,14 @@ npx shadcn@latest add https://shubhook.github.io/nook/r/quote-card.json
 <QuoteCard quote="Make it work, then make it right." attribution="Kent Beck" doodle={<StarIcon />} />
 ```
 
+## Integration prompt
+
+> Use the supplied quotation and attribution. Omit the attribution when the source provides none. Pass a doodle only when the design calls for one, and size it explicitly. Set the surrounding spacing where the card is placed.
+
+## Check the result
+
+Check the longest real quote at the narrowest supported width. Confirm the corner art clears the text, the attribution appears only when supplied, and the quotation remains readable in both themes.
+
 ## Props
 
 | Prop          | Type        | Default |

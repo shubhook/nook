@@ -10,6 +10,20 @@ npx shadcn@latest add https://shubhook.github.io/nook/r/reading-progress.json
 <ReadingProgress selector="#post" fadeClassName="from-stone-50 dark:from-stone-950" />
 ```
 
+## Integration prompt
+
+> Add Nook’s reading progress pill to the article page. Identify the element containing the article body and give it a stable selector. Confirm the page scrolls in the browser window because the component listens to window scroll events. Install the registry item and render it once with that selector. Match the fade to the actual page surface in both themes. Scroll the finished page and check the behavior below.
+
+## Expected behavior
+
+- Keep the pill fixed at bottom center, with the percentage and bar over a fade. Links beneath the band must still accept clicks.
+- On a long article, the pill appears after its top passes the viewport top. Progress reaches 100% when its bottom reaches the viewport bottom. The pill disappears when the article bottom reaches the viewport midpoint.
+- Scroll backward and verify that both the fill and percentage decrease. While visible, the named progress bar should expose the same percentage to assistive technology.
+- Check the page before the article and on initial mount with a missing selector. In both cases the pill should be invisible and hidden from assistive technology.
+- Try light and dark mode for a visible seam along the fade. With reduced motion enabled, visibility changes should have no transition.
+
+See the [playground example](../../../playground/src/App.tsx) for a runnable integration.
+
 ## Props
 
 | Prop            | Type     | Default              |
