@@ -22,6 +22,14 @@ const VW = 800;
 const VH = 600;
 const BAND = { x: 0, y: VH - 150, width: VW, height: 150 };
 const SCROLLS = [0, 0.5, 1];
+// Playground sections captured as-is (by id) in every mode.
+const EXAMPLES = [
+  "section-label", "off-the-grid-tiles", "heat-grid",
+];
+// Captures that legitimately differ between class dark and system dark.
+const NO_PARITY = new Set<string>();
+// Photo tiles are dark in every mode by design.
+const NO_LUMINANCE = new Set(["off-the-grid-tiles"]);
 
 type Mode = { name: "light" | "dark-system" | "dark-class"; path: string; scheme: "light" | "dark"; dark: boolean };
 const MODES: Mode[] = [
@@ -199,14 +207,16 @@ async function main() {
       }
 
       await page.emulateMedia({ reducedMotion: "reduce" });
-      for (const name of ["section-label", "off-the-grid-tiles", "heat-grid"]) {
+      for (const name of EXAMPLES) {
         const example = page.locator("#" + name);
         await example.scrollIntoViewIfNeeded();
         await example.evaluate(async (el) => {
-          await Promise.all(Array.from(el.querySelectorAll("img"), img => img.decode()));
+          await Promise.all(Array.from(el.querySelectorAll("img"), img => img.decode().catch(() => {})));
           await Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished));
         });
-        captures[`${mode.name}/${name}`] = await example.screenshot({ path: file(mode, name) });
+        const png = await example.screenshot({ path: file(mode, name) });
+        if (!NO_LUMINANCE.has(name)) await checkLuminance(mode, name, png);
+        captures[`${mode.name}/${name}`] = png;
       }
 
       for (const f of SCROLLS) {
@@ -248,7 +258,7 @@ async function main() {
       await close();
     }
 
-    for (const name of ["pills", "quote", "section-label", "off-the-grid-tiles", "heat-grid", ...SCROLLS.map((f) => `reading-${f * 100}`)]) {
+    for (const name of ["pills", "quote", ...EXAMPLES.filter((n) => !NO_PARITY.has(n)), ...SCROLLS.map((f) => `reading-${f * 100}`)]) {
       const d = await tools.diff(captures[`dark-class/${name}`], captures[`dark-system/${name}`]);
       const ok = !("sizeMismatch" in d) && d.max <= 2;
       report(`parity ${name}: dark-class vs dark-system ${JSON.stringify(d)}`, ok);

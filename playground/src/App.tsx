@@ -1,6 +1,7 @@
 // Scratch page for install tests. src/components and src/lib hold what `shadcn add`
 // wrote. Keep them tracked: Tailwind v4 skips gitignored files when scanning for classes.
-// scripts/screenshots.ts captures the #pills, #quote and reading-progress elements.
+// scripts/screenshots.ts captures every element listed in its EXAMPLES array, plus #pills, #quote
+// and reading-progress.
 import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
 import { StatusPill } from "@/components/status-pill";

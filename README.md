@@ -58,7 +58,7 @@ playground/          throwaway Vite app for install tests
    - class dark and system dark render different pixels
    - a port drifts from its original CSS snapshot in `playground/scripts/originals/` (mean channel difference over 2, or more than 3% of pixels off by more than 8/255)
 
-   Add the new component's selector to the script.
+   Give the example a section id and add it to `EXAMPLES` in the script.
 
 ## Component rules
 
