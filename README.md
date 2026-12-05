@@ -18,6 +18,21 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 | [`quote-card`](registry/items/quote-card/README.md) | “Feature a pull quote” or “show a testimonial with attribution” |
 | [`reading-progress`](registry/items/reading-progress/README.md) | “Show how far I’ve read” or “add an article scroll indicator” |
 | [`status-pill`](registry/items/status-pill/README.md) | “Mark this project as live” or “show an archived status badge” |
+| [`post-row`](registry/items/post-row/README.md) | List a blog post with its summary, date, reading time and tags. |
+| [`pull-request-row`](registry/items/pull-request-row/README.md) | Show my open-source pull requests with status, repo and date. |
+| [`work-row`](registry/items/work-row/README.md) | List jobs or projects with a role line, dates and an in-development mark. |
+| [`tech-stack`](registry/items/tech-stack/README.md) | Show a project's tools as icon tiles with a +N overflow, or as labelled chips. |
+| [`site-footer`](registry/items/site-footer/README.md) | End the page with a copyright line and social icon links. |
+| [`theme-toggle`](registry/items/theme-toggle/README.md) | Add a light/dark switch that remembers the choice. |
+| [`initials-avatar`](registry/items/initials-avatar/README.md) | Show a user as coloured initials that become their photo once it loads. |
+| [`copy-field`](registry/items/copy-field/README.md) | Show an invite link or code with a Copy button. |
+| [`chat-composer`](registry/items/chat-composer/README.md) | Add a message box that grows with the text and sends on Enter. |
+| [`message-feed`](registry/items/message-feed/README.md) | Render a chat transcript with grouped messages, day dividers and delivery state. |
+| [`fill-slider`](registry/items/fill-slider/README.md) | Edit a bounded number in a settings panel by dragging a filled track. |
+| [`segmented-control`](registry/items/segmented-control/README.md) | Pick one of a few options, such as an export format. |
+| [`switch-row`](registry/items/switch-row/README.md) | Turn a setting on or off from a labelled row. |
+| [`number-field`](registry/items/number-field/README.md) | Type a width or other unbounded number with a unit and arrow-key steps. |
+| [`value-rows`](registry/items/value-rows/README.md) | Show computed results as label, value and Copy rows. |
 
 From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
 
@@ -58,7 +73,7 @@ playground/          throwaway Vite app for install tests
    - class dark and system dark render different pixels
    - a port drifts from its original CSS snapshot in `playground/scripts/originals/` (mean channel difference over 2, or more than 3% of pixels off by more than 8/255)
 
-   Add the new component's selector to the script.
+   Give the example a section id and add it to `EXAMPLES` in the script.
 
 ## Component rules
 
