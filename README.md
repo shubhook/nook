@@ -24,6 +24,10 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 | [`tech-stack`](registry/items/tech-stack/README.md) | Show a project's tools as icon tiles with a +N overflow, or as labelled chips. |
 | [`site-footer`](registry/items/site-footer/README.md) | End the page with a copyright line and social icon links. |
 | [`theme-toggle`](registry/items/theme-toggle/README.md) | Add a light/dark switch that remembers the choice. |
+| [`initials-avatar`](registry/items/initials-avatar/README.md) | Show a user as coloured initials that become their photo once it loads. |
+| [`copy-field`](registry/items/copy-field/README.md) | Show an invite link or code with a Copy button. |
+| [`chat-composer`](registry/items/chat-composer/README.md) | Add a message box that grows with the text and sends on Enter. |
+| [`message-feed`](registry/items/message-feed/README.md) | Render a chat transcript with grouped messages, day dividers and delivery state. |
 
 From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
 

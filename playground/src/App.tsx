@@ -2,6 +2,10 @@
 // wrote. Keep them tracked: Tailwind v4 skips gitignored files when scanning for classes.
 // scripts/screenshots.ts captures every element listed in its EXAMPLES array, plus #pills, #quote
 // and reading-progress.
+import { ChatComposer } from "@/components/chat-composer";
+import { CopyField } from "@/components/copy-field";
+import { InitialsAvatar } from "@/components/initials-avatar";
+import { MessageFeed, type FeedItem } from "@/components/message-feed";
 import { PostRow } from "@/components/post-row";
 import { PullRequestRow } from "@/components/pull-request-row";
 import { SiteFooter } from "@/components/site-footer";
@@ -59,6 +63,19 @@ const social = [
   { label: "Email", href: "mailto:hello@example.com", icon: glyph("M3 5h18v14H3z") },
 ];
 
+// Fixed past dates, so day labels read as weekdays rather than "Today".
+const at = (day: number, h: number, m: number) => new Date(2026, 10, day, h, m).toISOString();
+const feed: FeedItem[] = [
+  { kind: "system", id: "s1", createdAt: at(2, 9, 0), body: <><b>maya</b> joined #general</> },
+  { kind: "message", id: "m1", sender: "maya", createdAt: at(2, 9, 1), text: "Morning! Is the deploy still on for today?" },
+  { kind: "message", id: "m2", sender: "maya", createdAt: at(2, 9, 2), text: "I can take the migration if nobody has it." },
+  { kind: "message", id: "m3", sender: "Ravi Kumar", createdAt: at(3, 14, 30), text: "Shipped. The new\nregistry is live." },
+  { kind: "message", id: "m4", sender: "you", createdAt: at(3, 14, 31), text: "Nice, checking now.", delivery: "delivered",
+    avatar: <InitialsAvatar name="you" tone={1} size="sm" /> },
+  { kind: "message", id: "m5", sender: "you", createdAt: at(3, 14, 32), text: "Looks good from here.", delivery: "sending",
+    avatar: <InitialsAvatar name="you" tone={1} size="sm" /> },
+];
+
 export const QUOTE =
   "The layout can still be tight. The buttons can still be good. The sentences have to come from a person who has actually been in the room.";
 
@@ -99,8 +116,26 @@ export function App() {
           <TechRow stack={stack} limit={5} />
           <TechList stack={stack.slice(0, 4)} />
         </section>
+        <section id="avatars" className="flex items-center gap-2">
+          <InitialsAvatar name="Ravi Kumar" />
+          <InitialsAvatar name="maya" />
+          <InitialsAvatar name="a.b_c" />
+          <InitialsAvatar name="you" tone={1} />
+          <InitialsAvatar name="bot" tone={5} />
+          <InitialsAvatar name="Broken Image" src="data:image/png;base64,AAAA" />
+          <InitialsAvatar name="photo" src="/media/interstellar.jpg" />
+          <InitialsAvatar name="Ravi Kumar" size="sm" />
+        </section>
         {/* Class-dark only: in system dark it shows the light-mode icon, so it is left out of parity. */}
         <section id="theme-toggle" className="p-1"><ThemeToggle /></section>
+        <section id="copy-field" className="space-y-2">
+          <CopyField value="https://huddle.app/join/8f3k2-q9x7m" />
+          <CopyField value={null} />
+        </section>
+        <section id="chat" className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
+          <MessageFeed items={feed} locale="en-US" className="h-80" />
+          <ChatComposer placeholder="Message #general" onSend={() => false} className="px-3 pb-3" />
+        </section>
         <div id="site-footer">
           <SiteFooter copyright="© 2026 Nook. All rights reserved." links={social} />
         </div>

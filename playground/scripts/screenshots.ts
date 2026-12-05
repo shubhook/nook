@@ -25,8 +25,8 @@ const SCROLLS = [0, 0.5, 1];
 // Playground sections captured as-is (by id) in every mode.
 const EXAMPLES = [
   "section-label", "off-the-grid-tiles", "heat-grid",
-  "post-row", "pull-request-row", "work-row", "tech-stack", "theme-toggle",
-  "site-footer",
+  "post-row", "pull-request-row", "work-row", "tech-stack", "avatars", "theme-toggle",
+  "copy-field", "chat", "site-footer",
 ];
 // theme-toggle reads the .dark class, so system dark shows the light-mode icon. Not comparable.
 const NO_PARITY = new Set(["theme-toggle"]);

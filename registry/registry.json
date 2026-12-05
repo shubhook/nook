@@ -4,6 +4,38 @@
   "homepage": "https://github.com/shubhook/nook",
   "items": [
     {
+      "name": "chat-composer",
+      "type": "registry:component",
+      "title": "Chat Composer",
+      "description": "Add a message box that grows with the text and sends on Enter.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/chat-composer/chat-composer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral`, `zinc` and `blue` palettes. The send gradient is huddle's `#2965ec` to `#5c89f8`. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:component",
+      "title": "Copy Field",
+      "description": "Show an invite link or code with a Copy button.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/copy-field/copy-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral`, `stone`, `zinc` and `blue` palettes. `navigator.clipboard` needs a secure context (HTTPS or localhost). The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "heat-grid",
       "type": "registry:component",
       "title": "Heat Grid",
@@ -15,6 +47,38 @@
         }
       ],
       "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
+    },
+    {
+      "name": "initials-avatar",
+      "type": "registry:component",
+      "title": "Initials Avatar",
+      "description": "Show a person as a coloured initials tile that becomes their photo when one loads.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/initials-avatar/initials-avatar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "No theme setup. The five tones are fixed hex values (`#3b5bdb`, `#b4552d`, `#2f8f5b`, `#8e44ad`, `#3d3d42`) with white text, and they read the same on light and dark pages."
+    },
+    {
+      "name": "message-feed",
+      "type": "registry:component",
+      "title": "Message Feed",
+      "description": "Render a chat transcript with grouped messages, day dividers and delivery state.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/message-feed/message-feed.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral`, `zinc`, `amber` and `red` palettes. Day labels compare against the viewer's current date, so server and client renders can differ around midnight; render the feed on the client. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "off-the-grid-tiles",
