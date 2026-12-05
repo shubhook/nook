@@ -26,7 +26,7 @@ const SCROLLS = [0, 0.5, 1];
 const EXAMPLES = [
   "section-label", "off-the-grid-tiles", "heat-grid",
   "post-row", "pull-request-row", "work-row", "tech-stack", "avatars", "theme-toggle",
-  "copy-field", "chat", "site-footer",
+  "copy-field", "chat", "etch-controls", "value-rows", "site-footer",
 ];
 // theme-toggle reads the .dark class, so system dark shows the light-mode icon. Not comparable.
 const NO_PARITY = new Set(["theme-toggle"]);

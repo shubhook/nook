@@ -28,6 +28,11 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 | [`copy-field`](registry/items/copy-field/README.md) | Show an invite link or code with a Copy button. |
 | [`chat-composer`](registry/items/chat-composer/README.md) | Add a message box that grows with the text and sends on Enter. |
 | [`message-feed`](registry/items/message-feed/README.md) | Render a chat transcript with grouped messages, day dividers and delivery state. |
+| [`fill-slider`](registry/items/fill-slider/README.md) | Edit a bounded number in a settings panel by dragging a filled track. |
+| [`segmented-control`](registry/items/segmented-control/README.md) | Pick one of a few options, such as an export format. |
+| [`switch-row`](registry/items/switch-row/README.md) | Turn a setting on or off from a labelled row. |
+| [`number-field`](registry/items/number-field/README.md) | Type a width or other unbounded number with a unit and arrow-key steps. |
+| [`value-rows`](registry/items/value-rows/README.md) | Show computed results as label, value and Copy rows. |
 
 From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
 

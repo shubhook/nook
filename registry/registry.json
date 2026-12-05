@@ -36,6 +36,22 @@
       "docs": "Tailwind's default `neutral`, `stone`, `zinc` and `blue` palettes. `navigator.clipboard` needs a secure context (HTTPS or localhost). The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
+      "name": "fill-slider",
+      "type": "registry:component",
+      "title": "Fill Slider",
+      "description": "Edit a number with a track that fills to the value, label and value inside.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/fill-slider/fill-slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "heat-grid",
       "type": "registry:component",
       "title": "Heat Grid",
@@ -79,6 +95,22 @@
         }
       ],
       "docs": "Tailwind's default `neutral`, `zinc`, `amber` and `red` palettes. Day labels compare against the viewer's current date, so server and client renders can differ around midnight; render the feed on the client. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "number-field",
+      "type": "registry:component",
+      "title": "Number Field",
+      "description": "Type a number with a unit, arrow-key steps and clamping on blur.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/number-field/number-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "off-the-grid-tiles",
@@ -171,6 +203,22 @@
       "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
     },
     {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "Pick one of a few options with a sliding pill.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/segmented-control/segmented-control.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "site-footer",
       "type": "registry:component",
       "title": "Site Footer",
@@ -203,6 +251,22 @@
       "docs": "Uses only Tailwind's default palette (`green`, `yellow`, `orange`, `zinc`), so no theme config is needed. The `dark:` classes follow whatever your project's `dark` variant is: the Tailwind v4 default is `prefers-color-scheme`, and projects that toggle a `.dark` class need `@custom-variant dark (&:is(.dark *));` in their CSS. Text colour is inherited from the parent for the `success` and `warning` tones."
     },
     {
+      "name": "switch-row",
+      "type": "registry:component",
+      "title": "Switch Row",
+      "description": "Turn a setting on or off from a full-width labelled row.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/switch-row/switch-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "tech-stack",
       "type": "registry:component",
       "title": "Tech Stack",
@@ -233,6 +297,22 @@
         }
       ],
       "docs": "Class-based dark mode: `@custom-variant dark (&:is(.dark *));` in your CSS, plus a pre-paint script that applies the saved class (see the integration prompt). The server render always shows the moon icon, so the icon can change on hydration. Tailwind's default `neutral` and `indigo` palettes."
+    },
+    {
+      "name": "value-rows",
+      "type": "registry:component",
+      "title": "Value Rows",
+      "description": "Show computed values as label, value and Copy rows.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/value-rows/value-rows.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind v4 (container queries are built in). Tailwind's default `zinc` palette. `navigator.clipboard` needs a secure context. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "work-row",

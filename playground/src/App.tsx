@@ -2,15 +2,22 @@
 // wrote. Keep them tracked: Tailwind v4 skips gitignored files when scanning for classes.
 // scripts/screenshots.ts captures every element listed in its EXAMPLES array, plus #pills, #quote
 // and reading-progress.
+import { useState } from "react";
+
 import { ChatComposer } from "@/components/chat-composer";
 import { CopyField } from "@/components/copy-field";
+import { FillSlider } from "@/components/fill-slider";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import { MessageFeed, type FeedItem } from "@/components/message-feed";
+import { NumberField } from "@/components/number-field";
 import { PostRow } from "@/components/post-row";
 import { PullRequestRow } from "@/components/pull-request-row";
+import { SegmentedControl } from "@/components/segmented-control";
 import { SiteFooter } from "@/components/site-footer";
+import { SwitchRow } from "@/components/switch-row";
 import { TechList, TechRow } from "@/components/tech-stack";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ValueRows } from "@/components/value-rows";
 import { WorkRow } from "@/components/work-row";
 import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
@@ -76,6 +83,30 @@ const feed: FeedItem[] = [
     avatar: <InitialsAvatar name="you" tone={1} size="sm" /> },
 ];
 
+const subnet = [
+  { label: "Network", value: "10.0.0.0/24" },
+  { label: "Broadcast", value: "10.0.0.255" },
+  { label: "Hosts", value: "254", noCopy: true, hint: "usable" },
+  { label: "IPv6", value: "2001:0db8:85a3:0000:0000:8a2e:0370:7334" },
+];
+
+function EtchControls() {
+  const [radius, setRadius] = useState(12);
+  const [format, setFormat] = useState<"png" | "svg" | "pdf">("svg");
+  const [lines, setLines] = useState(true);
+  const [width, setWidth] = useState(1280);
+  return (
+    <div className="space-y-2 rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
+      <FillSlider label="Radius" value={radius} min={0} max={48} unit="px" onChange={setRadius} />
+      <SegmentedControl label="Format" value={format} onChange={setFormat}
+        options={[{ value: "png", label: "PNG" }, { value: "svg", label: "SVG" }, { value: "pdf", label: "PDF" }]} />
+      <SwitchRow label="Show line numbers" checked={lines} onChange={setLines} />
+      <SwitchRow label="Wrap long lines" checked={false} onChange={() => {}} />
+      <NumberField aria-label="Width" value={width} min={1} max={8000} unit="px" onChange={setWidth} />
+    </div>
+  );
+}
+
 export const QUOTE =
   "The layout can still be tight. The buttons can still be good. The sentences have to come from a person who has actually been in the room.";
 
@@ -135,6 +166,10 @@ export function App() {
         <section id="chat" className="overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
           <MessageFeed items={feed} locale="en-US" className="h-80" />
           <ChatComposer placeholder="Message #general" onSend={() => false} className="px-3 pb-3" />
+        </section>
+        <section id="etch-controls"><EtchControls /></section>
+        <section id="value-rows" className="rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <ValueRows rows={subnet} />
         </section>
         <div id="site-footer">
           <SiteFooter copyright="© 2026 Nook. All rights reserved." links={social} />
