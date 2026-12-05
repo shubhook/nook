@@ -30,6 +30,38 @@
       "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
     },
     {
+      "name": "post-row",
+      "type": "registry:component",
+      "title": "Post Row",
+      "description": "List a blog post with its summary, date, reading time and tags.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/post-row/post-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral` and `indigo` palettes. The closing border uses `last-of-type`, so keep rows as siblings inside one wrapper with no other `<a>` after them. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "pull-request-row",
+      "type": "registry:component",
+      "title": "Pull Request Row",
+      "description": "Show an open-source pull request with its status, repo and date.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/pull-request-row/pull-request-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral`, `violet`, `green` and `indigo` palettes. The default avatar loads from `avatars.githubusercontent.com`, so allow that host in your CSP. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "quote-card",
       "type": "registry:component",
       "title": "Quote Card",
@@ -75,6 +107,22 @@
       "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
     },
     {
+      "name": "site-footer",
+      "type": "registry:component",
+      "title": "Site Footer",
+      "description": "End the page with a copyright line and square social icon links.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/site-footer/site-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral` and `indigo` palettes. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "status-pill",
       "type": "registry:component",
       "title": "Status Pill",
@@ -89,6 +137,54 @@
         }
       ],
       "docs": "Uses only Tailwind's default palette (`green`, `yellow`, `orange`, `zinc`), so no theme config is needed. The `dark:` classes follow whatever your project's `dark` variant is: the Tailwind v4 default is `prefers-color-scheme`, and projects that toggle a `.dark` class need `@custom-variant dark (&:is(.dark *));` in their CSS. Text colour is inherited from the parent for the `success` and `warning` tones."
+    },
+    {
+      "name": "tech-stack",
+      "type": "registry:component",
+      "title": "Tech Stack",
+      "description": "Show a project's tools as icon tiles with a +N overflow, or as labelled chips.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/tech-stack/tech-stack.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral` palette. Icons are not included; simple-icons does not ship LinkedIn, so take that one from another set. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme Toggle",
+      "description": "Add a light and dark mode switch that remembers the choice.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/theme-toggle/theme-toggle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Class-based dark mode: `@custom-variant dark (&:is(.dark *));` in your CSS, plus a pre-paint script that applies the saved class (see the integration prompt). The server render always shows the moon icon, so the icon can change on hydration. Tailwind's default `neutral` and `indigo` palettes."
+    },
+    {
+      "name": "work-row",
+      "type": "registry:component",
+      "title": "Work Row",
+      "description": "List a job or project with a role line, dates and an in-development mark.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/work-row/work-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral`, `yellow`, `orange` and `indigo` palettes. Keep rows as siblings in one wrapper so `last-of-type` draws the closing border. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     }
   ]
 }

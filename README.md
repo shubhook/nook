@@ -18,6 +18,12 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 | [`quote-card`](registry/items/quote-card/README.md) | “Feature a pull quote” or “show a testimonial with attribution” |
 | [`reading-progress`](registry/items/reading-progress/README.md) | “Show how far I’ve read” or “add an article scroll indicator” |
 | [`status-pill`](registry/items/status-pill/README.md) | “Mark this project as live” or “show an archived status badge” |
+| [`post-row`](registry/items/post-row/README.md) | List a blog post with its summary, date, reading time and tags. |
+| [`pull-request-row`](registry/items/pull-request-row/README.md) | Show my open-source pull requests with status, repo and date. |
+| [`work-row`](registry/items/work-row/README.md) | List jobs or projects with a role line, dates and an in-development mark. |
+| [`tech-stack`](registry/items/tech-stack/README.md) | Show a project's tools as icon tiles with a +N overflow, or as labelled chips. |
+| [`site-footer`](registry/items/site-footer/README.md) | End the page with a copyright line and social icon links. |
+| [`theme-toggle`](registry/items/theme-toggle/README.md) | Add a light/dark switch that remembers the choice. |
 
 From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
 

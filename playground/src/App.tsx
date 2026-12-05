@@ -2,6 +2,12 @@
 // wrote. Keep them tracked: Tailwind v4 skips gitignored files when scanning for classes.
 // scripts/screenshots.ts captures every element listed in its EXAMPLES array, plus #pills, #quote
 // and reading-progress.
+import { PostRow } from "@/components/post-row";
+import { PullRequestRow } from "@/components/pull-request-row";
+import { SiteFooter } from "@/components/site-footer";
+import { TechList, TechRow } from "@/components/tech-stack";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { WorkRow } from "@/components/work-row";
 import { QuoteCard } from "@/components/quote-card";
 import { ReadingProgress } from "@/components/reading-progress";
 import { StatusPill } from "@/components/status-pill";
@@ -34,6 +40,25 @@ const doodle = (
   </svg>
 );
 
+// Plain shapes stand in for brand icons, so the playground needs no icon package.
+const glyph = (d: string) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d={d} /></svg>
+);
+const stack = [
+  { name: "React", icon: glyph("M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z") },
+  { name: "TypeScript", icon: glyph("M3 3h18v18H3z") },
+  { name: "Tailwind CSS", icon: glyph("M2 15c3-6 7-6 10 0s7 6 10 0") },
+  { name: "Bun", icon: glyph("M12 4c5 0 9 3.5 9 8s-4 8-9 8-9-3.5-9-8 4-8 9-8Z") },
+  { name: "PostgreSQL", icon: glyph("M12 2 22 20H2Z") },
+  { name: "Redis", icon: glyph("M4 8h16v3H4zM4 13h16v3H4z") },
+  { name: "Docker", icon: glyph("M3 12h18l-2 7H5z") },
+];
+const social = [
+  { label: "GitHub", href: "https://github.com", icon: glyph("M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z") },
+  { label: "X", href: "https://x.com", icon: glyph("M4 4h4l12 16h-4ZM17 4h3L7 20H4Z") },
+  { label: "Email", href: "mailto:hello@example.com", icon: glyph("M3 5h18v14H3z") },
+];
+
 export const QUOTE =
   "The layout can still be tight. The buttons can still be good. The sentences have to come from a person who has actually been in the room.";
 
@@ -58,6 +83,27 @@ export function App() {
           <div id="off-the-grid-tiles"><OffTheGridTiles tiles={tiles} /></div>
         </section>
         <section id="heat-grid"><SectionLabel title="Activity" /><HeatGrid weeks={weeks} /></section>
+        <section id="post-row">
+          <PostRow href="#post-row" title="A tiny registry" description="Copying components into a project beats publishing a package." date="Nov 28, 2026" minutes={4} tags={["react", "tooling"]} />
+          <PostRow href="#post-row" title="Notes on scroll anchoring" description="Keeping a chat still while history loads above it." />
+        </section>
+        <section id="pull-request-row">
+          <PullRequestRow href="#pull-request-row" title="Fix the reading progress fade on Safari" status="merged" repo="shubhook/nook" number={12} date="Nov 2, 2026" avatar="/media/deep-work.jpg" />
+          <PullRequestRow href="#pull-request-row" title="Add a container-query layout to value rows" status="open" repo="shubhook/etch" number={7} date="Dec 1, 2026" avatar={null} />
+        </section>
+        <section id="work-row">
+          <WorkRow href="#work-row" org="Helm" subtitle="A Rust code editor for macOS" when="2026 – now" inDevelopment />
+          <WorkRow href="#work-row" org="Huddle" subtitle="Team chat with delivery receipts" when="2025" />
+        </section>
+        <section id="tech-stack" className="space-y-3">
+          <TechRow stack={stack} limit={5} />
+          <TechList stack={stack.slice(0, 4)} />
+        </section>
+        {/* Class-dark only: in system dark it shows the light-mode icon, so it is left out of parity. */}
+        <section id="theme-toggle" className="p-1"><ThemeToggle /></section>
+        <div id="site-footer">
+          <SiteFooter copyright="© 2026 Nook. All rights reserved." links={social} />
+        </div>
         <article className="article space-y-4 pt-[50vh]">
           {paragraphs.map((n) => (
             <p key={n}>
