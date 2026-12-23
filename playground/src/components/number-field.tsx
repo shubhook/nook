@@ -52,12 +52,12 @@ export function NumberField({ value, onChange, min = -Infinity, max = Infinity, 
           onChange(clamp(Math.round((value + delta) * 1e6) / 1e6));
         }}
         className={cn(
-          "h-9 w-full rounded-xl border border-zinc-200 bg-zinc-100 px-3 font-mono text-[13px] text-zinc-900 tabular-nums outline-none focus:border-zinc-500/50 focus:bg-white",
-          "dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-100 dark:focus:border-zinc-400/50 dark:focus:bg-zinc-900",
+          "h-8 w-full rounded-lg border border-neutral-200 bg-neutral-100 px-2.5 font-mono text-[13px] text-neutral-900 tabular-nums outline-none hover:border-neutral-300 focus:border-neutral-500",
+          "dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-700 dark:focus:border-neutral-400",
           unit && "pr-10",
         )}
       />
-      {unit && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-zinc-500 dark:text-zinc-400">{unit}</span>}
+      {unit && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-neutral-600 dark:text-neutral-400">{unit}</span>}
     </div>
   );
 }

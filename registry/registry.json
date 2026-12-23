@@ -4,6 +4,22 @@
   "homepage": "https://github.com/shubhook/nook",
   "items": [
     {
+      "name": "bounce-scroll",
+      "type": "registry:component",
+      "title": "Bounce Scroll",
+      "description": "Stretch a scroll area when the wheel goes past its end, then ease back.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/bounce-scroll/bounce-scroll.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind v4. No colours of its own."
+    },
+    {
       "name": "chat-composer",
       "type": "registry:component",
       "title": "Chat Composer",
@@ -18,6 +34,22 @@
         }
       ],
       "docs": "Tailwind's default `neutral`, `zinc` and `blue` palettes. The send gradient is huddle's `#2965ec` to `#5c89f8`. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "color-field",
+      "type": "registry:component",
+      "title": "Color Field",
+      "description": "Type any CSS colour or pick one from an inline picker.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/color-field/color-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Opening animates with `@starting-style`. Browsers without it (before Chrome 117, Safari 17.5 and Firefox 129) open it at once. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "copy-field",
@@ -36,6 +68,74 @@
       "docs": "Tailwind's default `neutral`, `stone`, `zinc` and `blue` palettes. `navigator.clipboard` needs a secure context (HTTPS or localhost). The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
+      "name": "drop-target",
+      "type": "registry:component",
+      "title": "Drop Target",
+      "description": "Take files that are dropped, pasted or chosen, with an empty state.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/drop-target/drop-target.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "edge-fade",
+      "type": "registry:component",
+      "title": "Edge Fade",
+      "description": "Fade the edges of a sideways-scrolling row while more content is hidden.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/edge-fade/edge-fade.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind v4. No colours of its own."
+    },
+    {
+      "name": "engraving",
+      "type": "registry:component",
+      "title": "Engraving",
+      "description": "Draw one of 25 solid objects in engraved lines that turn toward the pointer.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/engraving/engraving-shapes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "items/engraving/engraving.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "WebGL 2 with `EXT_color_buffer_float`; other browsers get `fallback`. It installs two files, `engraving.tsx` and `engraving-shapes.ts`, which must stay in the same folder. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "export-menu",
+      "type": "registry:component",
+      "title": "Export Menu",
+      "description": "Run the main export in one click, with the file name and other formats in a menu.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/export-menu/export-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Opening animates with `@starting-style`. Browsers without it (before Chrome 117, Safari 17.5 and Firefox 129) open it at once. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "fill-slider",
       "type": "registry:component",
       "title": "Fill Slider",
@@ -49,7 +149,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "heat-grid",
@@ -63,6 +163,22 @@
         }
       ],
       "docs": "React and Tailwind CSS v4. For a private checkout, use the [local registry](../../../README.md#components)."
+    },
+    {
+      "name": "history-dialog",
+      "type": "registry:component",
+      "title": "History Dialog",
+      "description": "List saved items in a modal with their age and a delete button.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/history-dialog/history-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Opening animates with `@starting-style`. Browsers without it (before Chrome 117, Safari 17.5 and Firefox 129) open it at once. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "initials-avatar",
@@ -110,7 +226,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "off-the-grid-tiles",
@@ -216,7 +332,39 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "select-menu",
+      "type": "registry:component",
+      "title": "Select Menu",
+      "description": "Pick from a list that matches the UI, with full keyboard support.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/select-menu/select-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "The Popover API (Chrome 114, Safari 17, Firefox 125). Opening animates with `@starting-style`. Browsers without it (before Chrome 117, Safari 17.5 and Firefox 129) open it at once. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
+      "name": "settings-panel",
+      "type": "registry:component",
+      "title": "Settings Panel",
+      "description": "Lay out titled sections of settings, split into sliding tabs.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/settings-panel/settings-panel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "The tab slide uses `@starting-style`; browsers without it switch at once. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "site-footer",
@@ -251,6 +399,22 @@
       "docs": "Uses only Tailwind's default palette (`green`, `yellow`, `orange`, `zinc`), so no theme config is needed. The `dark:` classes follow whatever your project's `dark` variant is: the Tailwind v4 default is `prefers-color-scheme`, and projects that toggle a `.dark` class need `@custom-variant dark (&:is(.dark *));` in their CSS. Text colour is inherited from the parent for the `success` and `warning` tones."
     },
     {
+      "name": "swatch-list",
+      "type": "registry:component",
+      "title": "Swatch List",
+      "description": "Pick a colour or preset from rows or a grid of swatches.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/swatch-list/swatch-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "switch-row",
       "type": "registry:component",
       "title": "Switch Row",
@@ -264,7 +428,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "tech-stack",
@@ -283,6 +447,22 @@
       "docs": "Tailwind's default `neutral` palette. Icons are not included; simple-icons does not ship LinkedIn, so take that one from another set. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
+      "name": "text-pane",
+      "type": "registry:component",
+      "title": "Text Pane",
+      "description": "Take long text in a titled pane with Paste, Clear and Undo.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/text-pane/text-pane.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "The Paste button needs a secure context. Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "theme-toggle",
       "type": "registry:component",
       "title": "Theme Toggle",
@@ -299,6 +479,22 @@
       "docs": "Class-based dark mode: `@custom-variant dark (&:is(.dark *));` in your CSS, plus a pre-paint script that applies the saved class (see the integration prompt). The server render always shows the moon icon, so the icon can change on hydration. Tailwind's default `neutral` and `indigo` palettes."
     },
     {
+      "name": "tool-index",
+      "type": "registry:component",
+      "title": "Tool Index",
+      "description": "List every tool in groups under a search field that also takes pasted text.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "items/tool-index/tool-index.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+    },
+    {
       "name": "value-rows",
       "type": "registry:component",
       "title": "Value Rows",
@@ -312,7 +508,7 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Tailwind v4 (container queries are built in). Tailwind's default `zinc` palette. `navigator.clipboard` needs a secure context. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
+      "docs": "Tailwind v4 (container queries are built in). Tailwind's default `neutral` palette. `navigator.clipboard` needs a secure context. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class)."
     },
     {
       "name": "work-row",

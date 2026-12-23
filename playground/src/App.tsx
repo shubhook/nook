@@ -4,19 +4,31 @@
 // and reading-progress.
 import { useState } from "react";
 
+import { BounceScroll } from "@/components/bounce-scroll";
 import { ChatComposer } from "@/components/chat-composer";
+import { ColorField } from "@/components/color-field";
 import { CopyField } from "@/components/copy-field";
+import { DropTarget } from "@/components/drop-target";
+import { EdgeFade } from "@/components/edge-fade";
+import { Engraving, type EngravingShape } from "@/components/engraving";
+import { ExportMenu } from "@/components/export-menu";
 import { FillSlider } from "@/components/fill-slider";
+import { HistoryDialog } from "@/components/history-dialog";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import { MessageFeed, type FeedItem } from "@/components/message-feed";
 import { NumberField } from "@/components/number-field";
 import { PostRow } from "@/components/post-row";
 import { PullRequestRow } from "@/components/pull-request-row";
 import { SegmentedControl } from "@/components/segmented-control";
+import { SelectMenu } from "@/components/select-menu";
+import { SettingsPanel } from "@/components/settings-panel";
 import { SiteFooter } from "@/components/site-footer";
+import { SwatchList } from "@/components/swatch-list";
 import { SwitchRow } from "@/components/switch-row";
 import { TechList, TechRow } from "@/components/tech-stack";
+import { TextPane } from "@/components/text-pane";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ToolIndex } from "@/components/tool-index";
 import { ValueRows } from "@/components/value-rows";
 import { WorkRow } from "@/components/work-row";
 import { QuoteCard } from "@/components/quote-card";
@@ -96,13 +108,129 @@ function EtchControls() {
   const [lines, setLines] = useState(true);
   const [width, setWidth] = useState(1280);
   return (
-    <div className="space-y-2 rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="space-y-2 rounded-2xl border border-neutral-200 p-3 dark:border-neutral-800">
       <FillSlider label="Radius" value={radius} min={0} max={48} unit="px" onChange={setRadius} />
       <SegmentedControl label="Format" value={format} onChange={setFormat}
         options={[{ value: "png", label: "PNG" }, { value: "svg", label: "SVG" }, { value: "pdf", label: "PDF" }]} />
       <SwitchRow label="Show line numbers" checked={lines} onChange={setLines} />
       <SwitchRow label="Wrap long lines" checked={false} onChange={() => {}} />
       <NumberField aria-label="Width" value={width} min={1} max={8000} unit="px" onChange={setWidth} />
+    </div>
+  );
+}
+
+const tools: { id: EngravingShape; title: string; group: string; keywords?: string; icon: React.ReactNode }[] = [
+  { id: "play", title: "Video studio", group: "Image and video", icon: glyph("M4 5h16v14H4z") },
+  { id: "window", title: "Screenshot", group: "Image and video", icon: glyph("M3 4h18v16H3z") },
+  { id: "qr", title: "QR code", group: "Image and video", keywords: "link barcode", icon: glyph("M4 4h7v7H4zM13 13h7v7h-7z") },
+  { id: "braces", title: "JSON", group: "Text", keywords: "format validate", icon: glyph("M4 6h16v3H4zM4 14h10v3H4z") },
+  { id: "diff", title: "Diff", group: "Text", keywords: "compare", icon: glyph("M4 4h7v16H4zM13 4h7v16h-7z") },
+  { id: "regex", title: "Regex", group: "Text", icon: glyph("M12 2 22 20H2Z") },
+];
+
+/** The index drives the engraving: point at a tool and its object takes shape. */
+function Index() {
+  const [shape, setShape] = useState<EngravingShape>("play");
+  return (
+    <>
+      <div id="engraving"><Engraving shape={shape} className="h-64" fallback="No WebGL 2" /></div>
+      <div id="tool-index">
+        <ToolIndex
+          items={tools}
+          onPoint={(tool) => setShape(tool.id)}
+          onSelect={(tool) => setShape(tool.id)}
+          match={(text) => (text.trim().startsWith("{") ? ["braces", "diff"] : text.startsWith("http") ? ["qr"] : [])}
+        />
+      </div>
+    </>
+  );
+}
+
+function EtchPanes() {
+  const [text, setText] = useState('{\n  "name": "nook",\n  "private": true\n}');
+  const [files, setFiles] = useState<File[]>([]);
+  const [name, setName] = useState("nook");
+  return (
+    <>
+      <div id="text-pane"><TextPane label="Input" value={text} onChange={setText} placeholder="Paste or type here" className="h-48" /></div>
+      <div id="drop-target">
+        <DropTarget multiple accept="image/*" title="Drop images here" hint="Or paste them. They stay in this browser." onFiles={setFiles}
+          artwork={<Engraving shape="image" className="h-40 w-full" />} className="min-h-72">
+          {files.length > 0 && <ul className="p-4 text-sm">{files.map((file) => <li key={file.name}>{file.name}</li>)}</ul>}
+        </DropTarget>
+      </div>
+      <div id="export-menu" className="flex justify-end p-1">
+        <ExportMenu name={name} onNameChange={setName} actions={[
+          { id: "png", label: "Download PNG", onSelect: () => {} },
+          { id: "svg", label: "Download SVG", onSelect: () => {} },
+          { id: "copy", label: "Copy PNG", icon: "copy", onSelect: () => {} },
+          { id: "link", label: "Copy link to this", icon: "link", onSelect: () => {} },
+        ]} />
+      </div>
+    </>
+  );
+}
+
+function EtchPanel() {
+  const [color, setColor] = useState("#2f6bffcc");
+  const [language, setLanguage] = useState("ts");
+  const [background, setBackground] = useState<string>("#2f6bff");
+  const [aspect, setAspect] = useState("16:9");
+  const [padding, setPadding] = useState(48);
+  return (
+    <>
+      <div id="color-field" className="p-1"><ColorField aria-label="Colour" value={color} onChange={setColor} /></div>
+      <div id="select-menu" className="p-1">
+        <SelectMenu aria-label="Language" value={language} onChange={setLanguage}
+          options={[{ value: "ts", label: "TypeScript" }, { value: "py", label: "Python" }, { value: "go", label: "Go" }, { value: "rs", label: "Rust" }]} />
+      </div>
+      <div id="settings-panel" className="flex justify-center">
+        <SettingsPanel label="Settings" className="h-96 w-72" sections={[
+          { id: "aspect", title: "Aspect ratio", tab: "Frame", content: (
+            <SwatchList label="Aspect ratio" value={aspect} onChange={setAspect} className="-mx-2" options={[
+              { value: "1:1", name: "Square", hint: "1:1", swatch: <span className="size-4 rounded-[4px] border border-current" /> },
+              { value: "16:9", name: "Wide", hint: "16:9", swatch: <span className="h-[9px] w-4 rounded-[3px] border border-current" /> },
+            ]} />
+          ) },
+          { id: "background", title: "Background", tab: "Frame", content: (
+            <SwatchList label="Background" layout="grid" value={background} onChange={setBackground} options={[
+              { value: "transparent", name: "None" },
+              { value: "#f4efe6", name: "Paper" },
+              { value: "#cdebd8", name: "Mint" },
+              { value: "#ff8a5b", name: "Coral" },
+              { value: "#2f6bff", name: "Cobalt" },
+              { value: "#111111", name: "Ink" },
+              { value: "dusk", name: "Dusk gradient", css: "linear-gradient(135deg, #f6d365, #fda085)" },
+              { value: "lagoon", name: "Lagoon gradient", css: "linear-gradient(135deg, #43cea2, #185a9d)" },
+            ]} />
+          ) },
+          { id: "card", title: "Card", tab: "Card", content: <FillSlider label="Padding" value={padding} min={0} max={128} unit="px" onChange={setPadding} /> },
+        ]} />
+      </div>
+      <div id="swatch-list">
+        <SwatchList label="Theme" value={background} onChange={setBackground} options={[
+          { value: "#f4efe6", name: "Paper", hint: "light" },
+          { value: "#2f6bff", name: "Cobalt" },
+          { value: "transparent", name: "None" },
+        ]} />
+      </div>
+    </>
+  );
+}
+
+function History() {
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState(() => [
+    { id: "1", title: "Release notes", detail: "Markdown", createdAt: Date.now() - 5 * 60_000 },
+    { id: "2", title: "nook.dev", detail: "QR code", createdAt: Date.now() - 26 * 3600_000 },
+    { id: "3", title: "A very long document name that has to be cut off before it reaches the date", detail: "Screenshot", createdAt: Date.now() - 20 * 86400_000 },
+  ]);
+  return (
+    <div id="history-dialog">
+      <button type="button" onClick={() => setOpen(true)} className="text-sm underline underline-offset-4">Open history</button>
+      <HistoryDialog open={open} onClose={() => setOpen(false)} items={items} onSelect={() => setOpen(false)}
+        onDelete={(item) => setItems(items.filter((i) => i.id !== item.id))}
+        empty="Nothing yet. Export something and it shows up here." footer="Saved in this browser only." />
     </div>
   );
 }
@@ -168,9 +296,23 @@ export function App() {
           <ChatComposer placeholder="Message #general" onSend={() => false} className="px-3 pb-3" />
         </section>
         <section id="etch-controls"><EtchControls /></section>
-        <section id="value-rows" className="rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        <section id="value-rows" className="rounded-2xl border border-neutral-200 dark:border-neutral-800">
           <ValueRows rows={subnet} />
         </section>
+        <Index />
+        <EtchPanes />
+        <EtchPanel />
+        <History />
+        <EdgeFade id="edge-fade">
+          <div className="flex gap-2">
+            {["Frost", "Paper", "White", "Sand", "Mint", "Lilac", "Rose", "Coral", "Cobalt", "Slate", "Ink"].map((name) => (
+              <span key={name} className="rounded-lg border border-neutral-200 px-3 py-1.5 text-sm dark:border-neutral-800">{name}</span>
+            ))}
+          </div>
+        </EdgeFade>
+        <BounceScroll id="bounce-scroll" className="h-40 rounded-2xl border border-neutral-200 dark:border-neutral-800" contentClassName="p-4 text-sm leading-7">
+          {paragraphs.slice(0, 12).map((n) => <p key={n}>Row {n}</p>)}
+        </BounceScroll>
         <div id="site-footer">
           <SiteFooter copyright="© 2026 Nook. All rights reserved." links={social} />
         </div>

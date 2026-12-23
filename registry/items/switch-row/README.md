@@ -1,6 +1,6 @@
 # Switch Row
 
-A full-width 36px row for a boolean setting: label on the left, a 40×24 switch on the right. The whole row is the click target. The knob slides 16px and the track turns dark when on.
+A full-width 32px row for a boolean setting: label on the left, a 32×18 pill switch on the right. The whole row is the click target. The knob slides 14px, and the track takes the ink colour when on.
 
 ```bash
 npx shadcn@latest add https://shubhook.github.io/nook/r/switch-row.json
@@ -32,8 +32,8 @@ Every other `<button>` prop except `onChange` and `children` is passed through.
 
 ## Requirements
 
-Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class).
+Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class).
 
 ## Porting notes
 
-Ported from etch, whose colours were CSS variables on a `data-theme` attribute. They map to Tailwind `zinc` shades (largest OKLab gap 0.053, for dark-mode muted text). etch's `Toggle` animated the knob with `motion` and passed the track element to `onChange` to start other animations from it. This port uses a CSS transition and passes only the new value.
+Ported from etch, whose colours are CSS variables. The look follows etch's pitch black redesign, which is dark only. Its greys map to the nearest Tailwind `neutral` shades, and the light palette is Nook's own. etch's `Toggle` animated the knob with `motion` and passed the track element to `onChange` to start other animations from it. This port uses a CSS transition and passes only the new value.

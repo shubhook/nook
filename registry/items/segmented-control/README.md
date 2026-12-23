@@ -1,6 +1,6 @@
 # Segmented Control
 
-Two to five equal-width options in a 36px sunken track. A dark pill sits under the selected option and slides to a new one in 200ms. It is a radio group: Tab reaches the selected option, and arrow keys, Home and End change the selection.
+Two to five equal-width options in a 32px sunken track. A flat pill sits under the selected option and slides to a new one in 280ms. It is a radio group: Tab reaches the selected option, and arrow keys, Home and End change the selection.
 
 ```bash
 npx shadcn@latest add https://shubhook.github.io/nook/r/segmented-control.json
@@ -34,8 +34,8 @@ Every other `<div>` prop except `onChange` and `children` is passed through.
 
 ## Requirements
 
-Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class).
+Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class).
 
 ## Porting notes
 
-Ported from etch, whose colours were CSS variables on a `data-theme` attribute. They map to Tailwind `zinc` shades (largest OKLab gap 0.053, for dark-mode muted text). The original moved the pill with `motion`'s shared `layoutId`. Here one pill is translated by the selected index, which works because the options are equal width. Arrow-key navigation and roving tab focus are new.
+Ported from etch, whose colours are CSS variables. The look follows etch's pitch black redesign, which is dark only. Its greys map to the nearest Tailwind `neutral` shades, and the light palette is Nook's own. The original moved the pill with `motion`'s shared `layoutId`. Here one pill is translated by the selected index, which works because the options are equal width (etch now sizes them by label). Arrow-key navigation and roving tab focus are new.
