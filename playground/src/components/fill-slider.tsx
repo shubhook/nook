@@ -20,7 +20,7 @@ export type FillSliderProps = Omit<React.ComponentProps<"input">, "type" | "valu
 const decimals = (step: number) => (String(step).split(".")[1] ?? "").length;
 
 /**
- * A 36px track that fills left to right with the value. The label sits inside the track on the left
+ * A 32px track that fills left to right with the value. The label sits inside the track on the left
  * and the value on the right. A transparent native range input covers the track, so dragging,
  * clicking and arrow keys all work as usual.
  */
@@ -30,21 +30,22 @@ export function FillSlider({ label, value, min, max, step = 1, unit = "", onChan
   const pct = max === min ? 0 : ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100;
   return (
     <div className={cn(
-      "group relative h-9 overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800",
-      "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-zinc-800 dark:has-[:focus-visible]:outline-zinc-200",
+      "relative h-8 overflow-hidden rounded-lg bg-neutral-100 inset-ring inset-ring-neutral-200 dark:bg-neutral-900 dark:inset-ring-neutral-800",
+      "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neutral-900 dark:has-[:focus-visible]:outline-neutral-100",
       className,
     )}>
       {/* A full-width layer slid left by the unfilled share, so value changes animate on transform only. */}
       <div
-        className="absolute inset-0 bg-zinc-200 transition-transform duration-200 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none dark:bg-zinc-700"
+        className="absolute inset-0 bg-neutral-200 transition-transform duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none dark:bg-neutral-800"
         style={{ transform: `translateX(${pct - 100}%)` }}
       >
-        <div className="absolute inset-y-2 right-0 w-1 rounded-full bg-zinc-800/40 opacity-0 transition-opacity duration-100 ease-out group-hover:opacity-100 dark:bg-zinc-200/40" />
+        {/* The bright line runs along the bottom edge, clear of the label. */}
+        <div className="absolute inset-x-0 bottom-0 h-0.5 bg-neutral-500 dark:bg-neutral-400" />
       </div>
-      <label htmlFor={inputId} className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[13px] text-zinc-500 dark:text-zinc-400">
+      <label htmlFor={inputId} className="pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-[13px] text-neutral-600 dark:text-neutral-400">
         {label}
       </label>
-      <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center font-mono text-[13px] text-zinc-900 tabular-nums dark:text-zinc-100">
+      <span className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center font-mono text-xs text-neutral-900 tabular-nums dark:text-neutral-100">
         {format ? format(value) : value.toFixed(decimals(step))}
         {unit}
       </span>

@@ -33,6 +33,18 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 | [`switch-row`](registry/items/switch-row/README.md) | Turn a setting on or off from a labelled row. |
 | [`number-field`](registry/items/number-field/README.md) | Type a width or other unbounded number with a unit and arrow-key steps. |
 | [`value-rows`](registry/items/value-rows/README.md) | Show computed results as label, value and Copy rows. |
+| [`engraving`](registry/items/engraving/README.md) | Draw an engraved 3D object for a hero or empty state that follows the pointer. |
+| [`tool-index`](registry/items/tool-index/README.md) | List every tool or page with search, and let people paste anything to find what opens it. |
+| [`drop-target`](registry/items/drop-target/README.md) | Let people drop, paste or choose files anywhere on a work area. |
+| [`text-pane`](registry/items/text-pane/README.md) | Take long pasted text with Paste, Clear and Undo buttons. |
+| [`export-menu`](registry/items/export-menu/README.md) | Export with one click, with the file name and other formats in a menu. |
+| [`color-field`](registry/items/color-field/README.md) | Type or pick a colour, with hue and opacity strips. |
+| [`swatch-list`](registry/items/swatch-list/README.md) | Choose a background, theme or aspect ratio from presets. |
+| [`select-menu`](registry/items/select-menu/README.md) | Replace a native select with a dropdown that matches the UI. |
+| [`settings-panel`](registry/items/settings-panel/README.md) | Put tabbed settings beside the work area. |
+| [`history-dialog`](registry/items/history-dialog/README.md) | Show recent files or past exports in a modal, with delete. |
+| [`edge-fade`](registry/items/edge-fade/README.md) | Fade the edges of a row that scrolls sideways. |
+| [`bounce-scroll`](registry/items/bounce-scroll/README.md) | Make a scroll area stretch and bounce at its ends. |
 
 From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
 

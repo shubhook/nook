@@ -1,6 +1,6 @@
 # Fill Slider
 
-A 36px numeric control where the whole track is the slider. A darker fill grows from the left to the current value, the label sits inside the track on the left, and the value sits on the right in monospace. A transparent native range input covers the track, so drag, click, arrow keys and screen readers behave as they do for any range input.
+A 32px numeric control where the whole track is the slider. A flat fill with a bright line along its bottom edge grows from the left to the current value, the label sits inside the track on the left, and the value sits on the right in monospace. A transparent native range input covers the track, so drag, click, arrow keys and screen readers behave as they do for any range input.
 
 ```bash
 npx shadcn@latest add https://shubhook.github.io/nook/r/fill-slider.json
@@ -18,7 +18,7 @@ npx shadcn@latest add https://shubhook.github.io/nook/r/fill-slider.json
 
 - Dragging moves the fill smoothly, and the fill reaches the right edge exactly at `max`.
 - Tab focuses the control and draws an outline around the track; arrow keys change the value by `step`.
-- Hovering shows a thin marker at the fill's edge.
+- The 2px line under the fill ends where the fill ends.
 - With reduced motion on, the fill jumps instead of gliding.
 
 ## Props
@@ -37,8 +37,8 @@ Other `<input>` props (`id`, `name`, `disabled`, `aria-*`) go to the range input
 
 ## Requirements
 
-Tailwind's default `zinc` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class).
+Tailwind's default `neutral` palette. The `dark:` classes follow your project's `dark` variant (`prefers-color-scheme` by default; add `@custom-variant dark (&:is(.dark *));` for a `.dark` class).
 
 ## Porting notes
 
-Ported from etch, whose colours were CSS variables on a `data-theme` attribute. They map to Tailwind `zinc` shades (largest OKLab gap 0.053, for dark-mode muted text). The original slid the fill with the `motion` package; this port uses a 200ms CSS transform transition with the same curve. etch showed one decimal for any fractional step; this port uses the step's own precision.
+Ported from etch, whose colours are CSS variables. The look follows etch's pitch black redesign, which is dark only. Its greys map to the nearest Tailwind `neutral` shades, and the light palette is Nook's own. The original slid the fill with the `motion` package; this port uses a 200ms CSS transform transition with the same curve. etch showed one decimal for any fractional step; this port uses the step's own precision.

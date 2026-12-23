@@ -15,7 +15,7 @@ export type SegmentedControlProps<T extends string> = Omit<React.ComponentProps<
 };
 
 /**
- * Equal-width options in a sunken 36px track. A dark pill slides under the selected option.
+ * Equal-width options in a sunken 32px track. A flat pill slides under the selected option.
  * Behaves as a radio group: Tab reaches the selected option, arrow keys move the selection.
  */
 export function SegmentedControl<T extends string>({ label, value, options, onChange, className, ...props }: SegmentedControlProps<T>) {
@@ -36,17 +36,14 @@ export function SegmentedControl<T extends string>({ label, value, options, onCh
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={cn("relative flex h-9 rounded-xl border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-800", className)}
+      className={cn("relative flex h-8 rounded-lg border border-neutral-200 bg-neutral-100 p-px dark:border-neutral-800 dark:bg-neutral-900", className)}
       {...props}
     >
       {options.length > 0 && (
         <span
           aria-hidden
-          className={cn(
-            "absolute inset-y-1 left-1 rounded-[10px] bg-zinc-800 transition-transform duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
-            "shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.24)] dark:bg-zinc-200 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_2px_rgb(0_0_0/0.5)]",
-          )}
-          style={{ width: `calc((100% - 0.5rem) / ${options.length})`, transform: `translateX(${index * 100}%)` }}
+          className="absolute inset-y-px left-px rounded-md bg-white shadow-sm transition-transform duration-280 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none dark:bg-neutral-700 dark:shadow-none"
+          style={{ width: `calc((100% - 2px) / ${options.length})`, transform: `translateX(${index * 100}%)` }}
         />
       )}
       {options.map((option, i) => {
@@ -61,9 +58,9 @@ export function SegmentedControl<T extends string>({ label, value, options, onCh
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative flex-1 rounded-[10px] px-2 text-[13px] font-medium transition-[color,transform] duration-200 ease-in-out motion-safe:active:scale-97",
-              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-zinc-500",
-              selected ? "text-white dark:text-zinc-950" : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
+              "relative min-w-0 flex-1 truncate rounded-md px-2 text-[13px] transition-[color,transform] duration-200 ease-in-out motion-safe:active:scale-97",
+              "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100",
+              selected ? "text-neutral-900 dark:text-neutral-100" : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100",
             )}
           >
             {option.label}
