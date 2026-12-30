@@ -1,6 +1,6 @@
 # Nook
 
-Nook is a collection of React components for portfolios, chat, and web tools. Try all 33 components in the [live showcase](https://nook-shubhook.vercel.app/), then copy the ones you need into your project with shadcn.
+Nook is a collection of React components for portfolios, chat, and web tools. Try selected components in the [live showcase](https://nook-shubhook.vercel.app/) and install the source with shadcn.
 
 ![The Nook homepage with its interactive switch wordmark](docs/nook.png)
 
@@ -68,7 +68,7 @@ registry/
   registry.json      shadcn registry index (generated, committed)
   public/r/          generated install JSON, copied to playground/dist/r at build time
 playground/          Vite showcase and component fixtures
-  index.html         public home and live component catalog
+  index.html         public showcase
   fixtures.html      regression fixtures with system dark mode
   class-dark.html    regression fixtures with class dark mode
   scripts/screenshots.ts  Playwright captures and checks for every component
@@ -90,7 +90,7 @@ playground/          Vite showcase and component fixtures
 
    Run `npx` from outside the repo. Inside it, bun's isolated workspace linker leaves a `shadcn` package in the tree without a linked bin, and `npx` fails with `shadcn: command not found`.
 
-4. Add a live demo in `playground/src/Catalog.tsx` and a regression fixture in `playground/src/App.tsx`, then run `bun run build`.
+4. Add a regression fixture in `playground/src/App.tsx`, then run `bun run build`.
 5. Run `bun run --cwd playground screenshots` (first time: `bunx playwright install --only-shell chromium` in `playground/`). It captures every component in light mode, system dark mode and class dark mode, writes PNGs to `playground/.screenshots/`, and exits non-zero if:
    - a capture is mostly dark in light mode, or mostly light in either dark mode (this catches a light background left on a dark page)
    - class dark and system dark render different pixels

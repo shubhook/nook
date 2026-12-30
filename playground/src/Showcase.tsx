@@ -7,7 +7,6 @@ import { SegmentedControl } from "@/components/segmented-control";
 import { SwitchRow } from "@/components/switch-row";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-import { Catalog } from "./Catalog";
 import { installCommand, InstallButton } from "./install";
 
 const github = "https://github.com/shubhook/nook";
@@ -43,7 +42,6 @@ function Scene({ name, title, night, children }: {
 }) {
   return (
     <section id={name} aria-labelledby={`${name}-title`} className={`scene scene-${name}${night ? " showcase-night" : ""}`}>
-      <a className="scene-mark" href="#top" aria-label="Back to Nook home"><Mark /></a>
       {children}
       {name !== "copy-field" && <InstallButton name={name} title={title} />}
     </section>
@@ -57,22 +55,15 @@ function Hero() {
       <header className="home-header">
         <a href="#top" aria-label="Nook home"><Mark /></a>
         <nav aria-label="Main navigation">
-          <a href="#components">Components</a>
+          <a href="#fill-slider">Demos</a>
           <a href={github}>GitHub</a>
           <ThemeToggle storageKey={themeKey} className="size-9" />
         </nav>
       </header>
       <h1 id="home-title" className="sr-only">Nook, a React component library</h1>
-      <div className="hero-center">
-        <button className="hero-wordmark" type="button" role="switch" aria-checked={on} aria-label="Nook wordmark" onClick={() => setOn(!on)}>
-          <Wordmark />
-        </button>
-      </div>
-      <div className="hero-specimens" aria-hidden="true">
-        <div className="specimen-inverse"><Wordmark /></div>
-        <div className="specimen-words"><Wordmark /><Wordmark /></div>
-        <div className="specimen-marks"><Mark /><Mark /><Mark /></div>
-      </div>
+      <button className="hero-wordmark" type="button" role="switch" aria-checked={on} aria-label="Nook wordmark" onClick={() => setOn(!on)}>
+        <Wordmark />
+      </button>
     </section>
   );
 }
@@ -301,9 +292,7 @@ export function Showcase() {
       <Calendar />
       <CopyScene />
       <ThemeScene />
-      <Catalog />
       <footer className="home-footer">
-        <a href="#top" aria-label="Back to Nook home"><Mark /></a>
         <a href={github}>View source on GitHub</a>
       </footer>
     </main>
