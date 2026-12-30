@@ -3,7 +3,7 @@
 A definition list for computed output: label, value in monospace, and a copy icon button per row. Rows highlight on hover and have no dividers. In a container at least 28rem wide, the label takes a 128px column and the value sits beside it. In a narrower container, the value drops under its label so long values such as IPv6 addresses or hashes get the full width.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/value-rows.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/value-rows.json
 ```
 
 ```tsx

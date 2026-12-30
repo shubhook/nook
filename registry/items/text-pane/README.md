@@ -3,7 +3,7 @@
 A titled text input that fills its box, in 13px monospace. The header counts characters and lines and has one button: Paste while the field is empty, Clear once it isn't. Clear offers Undo until you type again. Dropping a text file replaces the content.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/text-pane.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/text-pane.json
 ```
 
 ```tsx

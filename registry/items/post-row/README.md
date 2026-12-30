@@ -3,7 +3,7 @@
 One blog post in a list: title, a one-line summary, and an optional meta line with the date, reading time and tags. The whole row is one link, and the title underlines on hover. Stacked rows share hairline borders, with a closing border under the last one.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/post-row.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/post-row.json
 ```
 
 ```tsx

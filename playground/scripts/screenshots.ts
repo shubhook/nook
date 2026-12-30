@@ -37,8 +37,8 @@ const NO_LUMINANCE = new Set(["off-the-grid-tiles"]);
 
 type Mode = { name: "light" | "dark-system" | "dark-class"; path: string; scheme: "light" | "dark"; dark: boolean };
 const MODES: Mode[] = [
-  { name: "light", path: "/", scheme: "light", dark: false },
-  { name: "dark-system", path: "/", scheme: "dark", dark: true },
+  { name: "light", path: "/fixtures.html", scheme: "light", dark: false },
+  { name: "dark-system", path: "/fixtures.html", scheme: "dark", dark: true },
   // System scheme stays light so only the class can turn dark mode on.
   { name: "dark-class", path: "/class-dark.html", scheme: "light", dark: true },
 ];

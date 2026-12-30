@@ -3,7 +3,7 @@
 A 32px field that takes any CSS colour, with a swatch on the left. The swatch opens a picker under the field with a saturation and brightness area, a hue strip and an opacity strip. The picker writes hex.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/color-field.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/color-field.json
 ```
 
 ```tsx

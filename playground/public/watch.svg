@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -264 343 900">
+<defs>
+<linearGradient id="bh" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#0c0b08"/>
+<stop offset="0.1" stop-color="#2b281f"/>
+<stop offset="0.5" stop-color="#38342a"/>
+<stop offset="0.9" stop-color="#2b281f"/>
+<stop offset="1" stop-color="#0c0b08"/>
+</linearGradient>
+<linearGradient id="bv" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity="0"/>
+<stop offset="0.12" stop-color="#fff" stop-opacity="0"/>
+<stop offset="0.75" stop-color="#fff" stop-opacity="0.9"/>
+<stop offset="1" stop-color="#fff"/>
+</linearGradient>
+<linearGradient id="case" x1="0" y1="0" x2="1" y2=".35">
+<stop offset="0" stop-color="#c9a285"/>
+<stop offset="0.1" stop-color="#7a5a44"/>
+<stop offset="0.3" stop-color="#4d382b"/>
+<stop offset="0.7" stop-color="#5b4334"/>
+<stop offset="0.92" stop-color="#a37e64"/>
+<stop offset="1" stop-color="#5a4232"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe3cc" stop-opacity="0.75"/>
+<stop offset="0.2" stop-color="#ffe3cc" stop-opacity="0.12"/>
+<stop offset="0.8" stop-color="#ffe3cc" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#ffe3cc" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#dfe3ea" stop-opacity="0.62"/>
+<stop offset="0.035" stop-color="#aab0ba" stop-opacity="0.36"/>
+<stop offset="0.085" stop-color="#8b919b" stop-opacity="0.1"/>
+<stop offset="0.12" stop-color="#fff" stop-opacity="0"/>
+<stop offset="0.93" stop-color="#fff" stop-opacity="0"/>
+<stop offset="1" stop-color="#c8ccd4" stop-opacity="0.2"/>
+</linearGradient>
+<linearGradient id="cv" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a1e17"/>
+<stop offset="0.22" stop-color="#a07a60"/>
+<stop offset="0.5" stop-color="#d2ab8d"/>
+<stop offset="0.78" stop-color="#80604a"/>
+<stop offset="1" stop-color="#1f1611"/>
+</linearGradient>
+<linearGradient id="ch" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#000" stop-opacity="0.55"/>
+<stop offset="0.35" stop-color="#000" stop-opacity="0"/>
+<stop offset="0.7" stop-color="#000" stop-opacity="0.05"/>
+<stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+</linearGradient>
+<mask id="fade" maskUnits="userSpaceOnUse" x="0" y="-264" width="316" height="300">
+<rect y="-264" width="316" height="300" fill="url(#bv)"/>
+</mask>
+</defs>
+<g id="band" mask="url(#fade)">
+<path d="M62 -264V-96C62 -60 60 -34 46 -10C40 2 34 12 28 24H288C282 12 276 2 270 -10C256 -34 254 -60 254 -96V-264Z" fill="url(#bh)"/>
+</g>
+<use href="#band" transform="matrix(1 0 0 -1 0 372)"/>
+<rect x="312" y="112" width="14" height="24" fill="#1a120d"/>
+<rect x="321" y="94" width="22" height="60" rx="7" fill="url(#cv)"/>
+<path d="M323 98h19M323 102h19M323 106h19M323 110h19M323 114h19M323 118h19M323 122h19M323 126h19M323 130h19M323 134h19M323 138h19M323 142h19M323 146h19" stroke="#1a100a" stroke-opacity=".6" stroke-width="1.5"/>
+<rect x="321" y="94" width="22" height="60" rx="7" fill="url(#ch)"/>
+<rect x="313" y="206" width="6" height="84" rx="3" fill="#6b4f3d"/>
+<path d="M112.6 0H203.4C284.8 0 316 31.2 316 112.6V259.4C316 340.8 284.8 372 203.4 372H112.6C31.2 372 0 340.8 0 259.4V112.6C0 31.2 31.2 0 112.6 0Z" fill="url(#case)"/>
+<path d="M112.8 0.8H203.2C284.2 0.8 315.2 31.8 315.2 112.8V259.2C315.2 340.2 284.2 371.2 203.2 371.2H112.8C31.8 371.2 0.8 340.2 0.8 259.2V112.8C0.8 31.8 31.8 0.8 112.8 0.8Z" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<path d="M111.2 5H204.8C281.6 5 311 34.4 311 111.2V260.8C311 337.6 281.6 367 204.8 367H111.2C34.4 367 5 337.6 5 260.8V111.2C5 34.4 34.4 5 111.2 5Z" fill="#020203" stroke="#0a0705" stroke-width="1.5"/>
+<path d="M111.2 5H204.8C281.6 5 311 34.4 311 111.2V260.8C311 337.6 281.6 367 204.8 367H111.2C34.4 367 5 337.6 5 260.8V111.2C5 34.4 34.4 5 111.2 5ZM103.4 26H212.6C270 26 292 48 292 105.4V266.6C292 324 270 346 212.6 346H103.4C46 346 24 324 24 266.6V105.4C24 48 46 26 103.4 26Z" fill="url(#shine)" fill-rule="evenodd"/>
+</svg>

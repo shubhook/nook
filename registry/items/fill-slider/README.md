@@ -3,7 +3,7 @@
 A 32px numeric control where the whole track is the slider. A flat fill with a bright line along its bottom edge grows from the left to the current value, the label sits inside the track on the left, and the value sits on the right in monospace. A transparent native range input covers the track, so drag, click, arrow keys and screen readers behave as they do for any range input.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/fill-slider.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/fill-slider.json
 ```
 
 ```tsx

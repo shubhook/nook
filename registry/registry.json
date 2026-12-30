@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nook",
-  "homepage": "https://github.com/shubhook/nook",
+  "homepage": "https://nook-shubhook.vercel.app",
   "items": [
     {
       "name": "bounce-scroll",

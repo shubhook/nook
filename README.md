@@ -1,9 +1,13 @@
 # Nook
 
-Nook is a personal component library for coding agents. Start with the request below, open the matching component guide, and use its source in the target app. Components are copied into your project as source by the shadcn CLI. There is no npm package.
+Nook is a collection of React components for portfolios, chat, and web tools. Try selected components in the [live showcase](https://nook-shubhook.vercel.app/) and install the source with shadcn.
+
+![The Nook homepage with its interactive switch wordmark](docs/nook.png)
+
+## Install a component
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/status-pill.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/status-pill.json
 ```
 
 The target project needs a `components.json` (from `npx shadcn init`) and Tailwind v4.
@@ -46,7 +50,13 @@ The target project needs a `components.json` (from `npx shadcn init`) and Tailwi
 | [`edge-fade`](registry/items/edge-fade/README.md) | Fade the edges of a row that scrolls sideways. |
 | [`bounce-scroll`](registry/items/bounce-scroll/README.md) | Make a scroll area stretch and bounce at its ends. |
 
-From a private checkout, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
+For local install testing, run `bun install`, `bun run registry:build`, then `bun run registry:serve`. Use `http://localhost:4100/r/<name>.json` as the install URL.
+
+## Run and deploy the showcase
+
+Run `bun install` and `bun run playground:dev` to work on the site. For a production preview, run `bun run build` and `bun run --cwd playground vite preview`. The production build includes all install endpoints under `/r/`.
+
+Import the repository into Vercel with its root directory set to the repository root. The checked-in `vercel.json` installs the Bun workspace, runs the production build, and publishes `playground/dist`. The expected production domain is `nook-shubhook.vercel.app`. If Vercel assigns a different domain, update this README and the component guides. Commands copied from the site use the deployment origin.
 
 ## Layout
 
@@ -56,10 +66,11 @@ registry/
   scripts/generate.ts  writes registry.json from items/
   scripts/match-color.ts  nearest Tailwind palette colours to a hex, by OKLab distance
   registry.json      shadcn registry index (generated, committed)
-  public/r/          `shadcn build` output, deployed to GitHub Pages (gitignored)
-playground/          throwaway Vite app for install tests
-  index.html         stock Tailwind: dark follows prefers-color-scheme
-  class-dark.html    same app, dark follows a .dark class (@custom-variant)
+  public/r/          generated install JSON, copied to playground/dist/r at build time
+playground/          Vite showcase and component fixtures
+  index.html         public showcase
+  fixtures.html      regression fixtures with system dark mode
+  class-dark.html    regression fixtures with class dark mode
   scripts/screenshots.ts  Playwright captures and checks for every component
 ```
 
@@ -79,7 +90,7 @@ playground/          throwaway Vite app for install tests
 
    Run `npx` from outside the repo. Inside it, bun's isolated workspace linker leaves a `shadcn` package in the tree without a linked bin, and `npx` fails with `shadcn: command not found`.
 
-4. Use it in `playground/src/App.tsx`, then `bun run --cwd playground build`.
+4. Add a regression fixture in `playground/src/App.tsx`, then run `bun run build`.
 5. Run `bun run --cwd playground screenshots` (first time: `bunx playwright install --only-shell chromium` in `playground/`). It captures every component in light mode, system dark mode and class dark mode, writes PNGs to `playground/.screenshots/`, and exits non-zero if:
    - a capture is mostly dark in light mode, or mostly light in either dark mode (this catches a light background left on a dark page)
    - class dark and system dark render different pixels

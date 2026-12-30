@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 export type ContributionDay = {
   date: string;
@@ -16,8 +16,13 @@ const colors = [
   "bg-[#2ea043] dark:bg-[#39d353]",
 ];
 
-export function HeatGrid({ weeks }: { weeks: readonly (readonly ContributionDay[])[] }) {
+export function HeatGrid({ weeks, onDayChange }: {
+  weeks: readonly (readonly ContributionDay[])[];
+  /** Opt into a scrollable calendar with pointer, touch and keyboard inspection. */
+  onDayChange?: (day: ContributionDay | null) => void;
+}) {
   const grid = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<string>();
   useEffect(() => {
     const element = grid.current;
     if (!element || !("IntersectionObserver" in window)) return;
@@ -36,13 +41,48 @@ export function HeatGrid({ weeks }: { weeks: readonly (readonly ContributionDay[
   }, [weeks]);
 
   if (!weeks.length) return null;
+
+  function inspect(day: ContributionDay | null) {
+    setActive(day?.date);
+    onDayChange?.(day);
+  }
+
+  function inspectWithKeys(event: KeyboardEvent) {
+    const days = weeks.flat();
+    if (!days.length) return;
+    const current = days.findIndex((day) => day.date === active);
+    const steps = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
+    let next: number;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = days.length - 1;
+    else if (Object.hasOwn(steps, event.key)) {
+      const step = steps[event.key as keyof typeof steps];
+      next = Math.max(0, Math.min(days.length - 1, current < 0 ? 0 : current + step));
+    } else return;
+
+    event.preventDefault();
+    inspect(days[next]);
+    grid.current?.querySelector(`[data-date="${days[next].date}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
   return (
-    <div className="flex min-w-0 justify-end overflow-hidden p-[3px]">
-      <div ref={grid} role="img" aria-label={`Contributions over the last ${weeks.length} weeks`}
+    <div
+      className={onDayChange ? "min-w-0 overflow-x-auto rounded-sm p-[3px] focus-visible:outline-2 focus-visible:outline-offset-4" : "flex min-w-0 justify-end overflow-hidden p-[3px]"}
+      role={onDayChange ? "group" : undefined}
+      tabIndex={onDayChange ? 0 : undefined}
+      aria-label={onDayChange ? "Daily contributions. Use the arrow keys to explore." : undefined}
+      onKeyDown={onDayChange ? inspectWithKeys : undefined}
+      onBlur={onDayChange ? () => inspect(null) : undefined}
+      onPointerLeave={onDayChange ? (event) => { if (event.pointerType === "mouse") inspect(null); } : undefined}
+    >
+      <div ref={grid} role={onDayChange ? undefined : "img"} aria-label={onDayChange ? undefined : `Contributions over the last ${weeks.length} weeks`}
         className="grid flex-1 gap-[3px]" style={{ minWidth: weeks.length * 13 - 3, gridTemplateColumns: `repeat(${weeks.length}, minmax(10px, 1fr))` }}>
         {weeks.map((week, index) => week.map((day) => (
-          <span key={day.date} data-week={index} title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
-            className={`aspect-square rounded-[2px] hover:outline hover:outline-offset-1 ${colors[day.level]}`}
+          <span key={day.date} data-week={index} data-date={onDayChange ? day.date : undefined}
+            title={onDayChange ? undefined : `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
+            className={`aspect-square rounded-[2px] hover:outline hover:outline-offset-1 ${colors[day.level]} ${onDayChange && active === day.date ? "outline outline-offset-1" : ""}`}
+            onPointerEnter={onDayChange ? (event) => { if (event.pointerType === "mouse") inspect(day); } : undefined}
+            onClick={onDayChange ? () => inspect(day) : undefined}
             style={{ gridColumn: index + 1, gridRow: new Date(day.date + "T00:00:00Z").getUTCDay() + 1 }} />
         )))}
       </div>

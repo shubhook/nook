@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": ["registry", "playground"],
   "scripts": {
+    "build": "bun run registry:build && bun run --cwd playground build && cp -R registry/public/r playground/dist/r",
     "registry:build": "bun run --cwd registry build",
     "registry:serve": "bun run --cwd registry serve",
     "playground:dev": "bun run --cwd playground dev"

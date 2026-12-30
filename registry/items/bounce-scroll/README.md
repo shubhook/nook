@@ -3,7 +3,7 @@
 A vertical scroll area that stretches up to 56px when a wheel or trackpad scrolls past its top or bottom, then eases back once without wobbling. Touch screens keep their own native bounce.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/bounce-scroll.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/bounce-scroll.json
 ```
 
 ```tsx

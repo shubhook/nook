@@ -3,7 +3,7 @@
 Two views of a project's stack. `TechRow` draws 32px dashed tiles with one icon each, and folds anything past `limit` into a "+N" tile whose tooltip names the rest. `TechList` draws small pill chips with an icon and the name, for a detail view.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/tech-stack.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/tech-stack.json
 ```
 
 ```tsx

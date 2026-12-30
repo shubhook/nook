@@ -3,7 +3,7 @@
 A 32px monospace text field for numbers, with an optional unit inside on the right. While you type, it keeps text that isn't a number yet (an empty field, "1.") and commits each valid value in range. On blur it clamps to `min` and `max`. Up and Down arrows step the value, and Shift+arrow steps ten times as far.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/number-field.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/number-field.json
 ```
 
 ```tsx
