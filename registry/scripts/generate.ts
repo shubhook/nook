@@ -15,7 +15,7 @@ import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 const ITEMS = join(ROOT, "items");
-const HOMEPAGE = "https://github.com/shubhook/nook";
+const HOMEPAGE = "https://nook-shubhook.vercel.app";
 
 // Host-provided packages. Every React + Tailwind project already has these.
 const PEERS = new Set(["react", "react-dom"]);

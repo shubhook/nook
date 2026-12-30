@@ -3,7 +3,7 @@
 Every destination on one screen: two columns of grouped rows under a search field. A small groove slides to the row you point at. With `match`, pasting text anywhere on the page lists the items that can open it under "Open it in".
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/tool-index.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/tool-index.json
 ```
 
 ```tsx

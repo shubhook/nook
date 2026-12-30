@@ -3,7 +3,7 @@
 A message box that starts one row tall and grows with the text up to 120px, then scrolls. Enter sends and Shift+Enter adds a line; Enter during IME composition does nothing. The send button is grey while the box is empty and turns into a blue gradient once there is text.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/chat-composer.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/chat-composer.json
 ```
 
 ```tsx

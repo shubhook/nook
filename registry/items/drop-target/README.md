@@ -3,7 +3,7 @@
 A work area that takes files dropped anywhere on it, pasted on the page, or chosen with a button. With no children it shows a title, a hint and the button. While a file is dragged over, a dashed "Drop to add" overlay covers it.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/drop-target.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/drop-target.json
 ```
 
 ```tsx

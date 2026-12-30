@@ -3,7 +3,7 @@
 A split button. The left part runs the main export in one click. The caret opens a menu with an editable file name and the other formats.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/export-menu.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/export-menu.json
 ```
 
 ```tsx

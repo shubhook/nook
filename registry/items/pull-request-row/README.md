@@ -3,7 +3,7 @@
 One pull request in an open-source contributions list: an Octicons status icon (violet for merged, green for open), the linked title, the repo owner's avatar with the repo and PR number, and "Merged" or "Opened" with a date on the right. Below 640px the date moves under the repo line.
 
 ```bash
-npx shadcn@latest add https://shubhook.github.io/nook/r/pull-request-row.json
+npx shadcn@latest add https://nook-shubhook.vercel.app/r/pull-request-row.json
 ```
 
 ```tsx

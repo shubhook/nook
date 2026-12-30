@@ -11,9 +11,4 @@ export default defineConfig({
   resolve: {
     alias: { "@": page("./src") },
   },
-  build: {
-    // index.html: stock Tailwind, dark follows prefers-color-scheme.
-    // class-dark.html: dark follows a .dark class on <html>.
-    rolldownOptions: { input: { index: page("./index.html"), classDark: page("./class-dark.html") } },
-  },
 });
