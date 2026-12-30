@@ -3,7 +3,7 @@
 Two to five equal-width options in a 32px sunken track. A flat pill sits under the selected option and slides to a new one in 280ms. It is a radio group: Tab reaches the selected option, and arrow keys, Home and End change the selection.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/segmented-control.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/segmented-control.json
 ```
 
 ```tsx

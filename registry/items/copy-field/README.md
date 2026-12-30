@@ -3,7 +3,7 @@
 A 48px one-line field in monospace with a dark Copy button on the right. It shows the value without its `http(s)://` scheme and copies the full value. The button reads "Copied" for 1.4 seconds after a copy. While the value is `null`, the field shows a pending message and the button is disabled.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/copy-field.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/copy-field.json
 ```
 
 ```tsx

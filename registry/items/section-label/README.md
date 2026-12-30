@@ -3,7 +3,7 @@
 Give a section a heading, item count and an optional link.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/section-label.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/section-label.json
 ```
 
 ```tsx

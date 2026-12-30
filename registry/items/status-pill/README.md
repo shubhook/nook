@@ -3,7 +3,7 @@
 A tinted chip with a coloured dot. You supply the label; `tone` picks the colour.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/status-pill.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/status-pill.json
 ```
 
 ```tsx

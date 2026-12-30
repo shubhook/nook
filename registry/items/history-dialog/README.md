@@ -3,7 +3,7 @@
 A modal list of saved items, one 36px row each: icon, title, a muted detail, how long ago it was saved, and a delete button that appears on hover. It is a native `<dialog>`, so focus stays inside and Escape closes it.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/history-dialog.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/history-dialog.json
 ```
 
 ```tsx

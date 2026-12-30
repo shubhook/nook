@@ -5,7 +5,7 @@ A scrolling chat transcript. Consecutive messages from one sender within five mi
 The feed manages its scroll position. It starts at the newest message, follows new messages only while the reader is near the bottom or just sent one, and keeps the visible rows still when older messages load above.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/message-feed.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/message-feed.json
 ```
 
 ```tsx

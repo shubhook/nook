@@ -3,7 +3,7 @@
 A 28px round icon button that toggles a `.dark` class on `<html>` and saves the choice to localStorage. It shows a moon in light mode and a sun in dark mode, and it stays in sync when anything else changes the class.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/theme-toggle.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/theme-toggle.json
 ```
 
 ```tsx

@@ -3,7 +3,7 @@
 A full-width 32px row for a boolean setting: label on the left, a 32×18 pill switch on the right. The whole row is the click target. The knob slides 14px, and the track takes the ink colour when on.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/switch-row.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/switch-row.json
 ```
 
 ```tsx

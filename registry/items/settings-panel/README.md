@@ -3,7 +3,7 @@
 A panel of titled settings sections. When the sections name more than one tab, a segmented tab bar appears and the content slides in from the side of the tab you picked. With `onClose` it gets a header and a close button.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/settings-panel.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/settings-panel.json
 ```
 
 ```tsx

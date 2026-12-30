@@ -3,7 +3,7 @@
 A solid object drawn in engraved white lines on black, or dark ink on a light page. It turns toward the pointer and morphs in 420ms when `shape` changes. WebGL 2 draws it, and it draws nothing while it rests.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/engraving.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/engraving.json
 ```
 
 ```tsx

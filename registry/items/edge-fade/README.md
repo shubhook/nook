@@ -3,7 +3,7 @@
 A row that scrolls sideways and fades out over 24px at an edge, but only while more content is hidden past it. The fade is a mask on the row, so it works on any background.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/edge-fade.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/edge-fade.json
 ```
 
 ```tsx

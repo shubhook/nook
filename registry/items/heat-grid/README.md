@@ -3,7 +3,7 @@
 Display weekly contribution activity as a calendar heatmap.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/heat-grid.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/heat-grid.json
 ```
 
 ```tsx

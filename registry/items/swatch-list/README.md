@@ -3,7 +3,7 @@
 One choice from presets, in two layouts. `list` shows 28px rows with a 16px swatch, a name and an optional hint. `grid` shows bare swatches, eight to a line, and outlines the selected one. Both are native radio groups.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/swatch-list.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/swatch-list.json
 ```
 
 ```tsx
