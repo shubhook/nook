@@ -58,6 +58,8 @@ Run `bun install` and `bun run playground:dev` to work on the site. For a produc
 
 Import the repository into Vercel with its root directory set to the repository root. The checked-in `vercel.json` installs the Bun workspace, runs the production build, and publishes `playground/dist`. The production domain is `nook-showcase.vercel.app`. Commands copied from the site use the deployment origin.
 
+Existing projects rooted at `playground` use `playground/vercel.json` to run the same build and publish `dist`. Keep Vercel’s option to include source files outside the root directory enabled so the build can read the registry workspace.
+
 ## Layout
 
 ```
