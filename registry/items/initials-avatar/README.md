@@ -3,7 +3,7 @@
 A coloured tile with someone's two-letter initials and white text. When `src` loads, the photo replaces the initials; if it fails, the initials stay. The colour comes from a hash of the name, so the same person always gets the same tone.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/initials-avatar.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/initials-avatar.json
 ```
 
 ```tsx

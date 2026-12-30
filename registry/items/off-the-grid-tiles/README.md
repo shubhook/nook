@@ -3,7 +3,7 @@
 Show what I am watching, reading and playing in a linked media bento.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/off-the-grid-tiles.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/off-the-grid-tiles.json
 ```
 
 ```tsx

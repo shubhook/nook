@@ -1,13 +1,13 @@
 # Nook
 
-Nook is a collection of React components for portfolios, chat, and web tools. Try selected components in the [live showcase](https://nook-shubhook.vercel.app/) and install the source with shadcn.
+Nook is a collection of React components for portfolios, chat, and web tools. Try selected components in the [live showcase](https://nook-showcase.vercel.app/) and install the source with shadcn.
 
 ![The Nook homepage with its interactive switch wordmark](docs/nook.png)
 
 ## Install a component
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/status-pill.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/status-pill.json
 ```
 
 The target project needs a `components.json` (from `npx shadcn init`) and Tailwind v4.
@@ -56,7 +56,7 @@ For local install testing, run `bun install`, `bun run registry:build`, then `bu
 
 Run `bun install` and `bun run playground:dev` to work on the site. For a production preview, run `bun run build` and `bun run --cwd playground vite preview`. The production build includes all install endpoints under `/r/`.
 
-Import the repository into Vercel with its root directory set to the repository root. The checked-in `vercel.json` installs the Bun workspace, runs the production build, and publishes `playground/dist`. The expected production domain is `nook-shubhook.vercel.app`. If Vercel assigns a different domain, update this README and the component guides. Commands copied from the site use the deployment origin.
+Import the repository into Vercel with its root directory set to the repository root. The checked-in `vercel.json` installs the Bun workspace, runs the production build, and publishes `playground/dist`. The production domain is `nook-showcase.vercel.app`. Commands copied from the site use the deployment origin.
 
 ## Layout
 

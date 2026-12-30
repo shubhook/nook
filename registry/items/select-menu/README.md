@@ -3,7 +3,7 @@
 A 32px select whose open list matches the rest of the UI. The list is a native popover, so no parent clips it. It opens upward when there is no room below, and scrolls past 320px.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/select-menu.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/select-menu.json
 ```
 
 ```tsx

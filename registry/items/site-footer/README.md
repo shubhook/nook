@@ -3,7 +3,7 @@
 A page footer with a top border: a muted copyright line on the left and a row of 32px square icon links on the right. Below 640px the icons go first and the copyright line moves under them.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/site-footer.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/site-footer.json
 ```
 
 ```tsx

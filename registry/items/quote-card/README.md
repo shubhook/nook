@@ -3,7 +3,7 @@
 A bordered card holding a short centred quote in italics, with a large quote mark in the top-left corner. The attribution and the corner doodle are optional.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/quote-card.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/quote-card.json
 ```
 
 ```tsx

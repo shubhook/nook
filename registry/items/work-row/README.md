@@ -3,7 +3,7 @@
 One job or project in a work list: the name in bold, a role line under it, and dates on the right. Pass `inDevelopment` to put a small amber anvil after the name. The whole row is one link, and the name underlines on hover.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/work-row.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/work-row.json
 ```
 
 ```tsx

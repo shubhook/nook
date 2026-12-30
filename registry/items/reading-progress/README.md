@@ -3,7 +3,7 @@
 A pill fixed to the bottom of the screen showing how far the reader is through an article. It fades in once the article's top scrolls past the top of the screen, and text passing under it blurs and fades into the page.
 
 ```bash
-npx shadcn@latest add https://nook-shubhook.vercel.app/r/reading-progress.json
+npx shadcn@latest add https://nook-showcase.vercel.app/r/reading-progress.json
 ```
 
 ```tsx
